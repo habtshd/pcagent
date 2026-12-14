@@ -51,7 +51,7 @@ class LMStudioClient:
             if isinstance(item, dict) and isinstance(item.get("id"), str)
         ]
 
-    def stream_chat(self, messages: list[dict[str, str]]) -> Iterator[str]:
+    def stream_chat(self, messages: list[dict]) -> Iterator[str]:
         """Yield generated text as soon as LM Studio sends each SSE chunk."""
         payload = {
             "model": self._resolve_model(),
@@ -99,6 +99,6 @@ class LMStudioClient:
         except (URLError, TimeoutError, OSError) as exc:
             raise LMStudioError(f"Could not reach local LM Studio: {exc}") from exc
 
-    def chat(self, messages: list[dict[str, str]]) -> str:
+    def chat(self, messages: list[dict]) -> str:
         """Compatibility helper that collects a complete streamed response."""
         return "".join(self.stream_chat(messages))
