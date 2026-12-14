@@ -4,15 +4,16 @@ A local-first personal AI agent for Windows. The project is built from source an
 
 ## Current status
 
-**Phase 1.1 — Foundation and local model connection**
+**Phase 1.2 — Streaming local chat**
 
 - [x] Initial project structure
 - [x] LM Studio OpenAI-compatible API client (standard library only)
 - [x] Interactive local chat loop
-- [x] Model discovery and connection diagnostics
+- [x] Stream generated text immediately instead of waiting for the full answer
+- [x] Cache the selected model ID to avoid repeating model discovery on every turn
 - [x] Explicit offline mode: network access is limited to loopback
-- [ ] Run and verify on the developer's Windows machine
-- [ ] Add automated tests
+- [ ] Verify streaming with the developer's loaded model
+- [ ] Benchmark time to first token and generation speed
 - [ ] Add planning and safe tool execution in later phases
 
 This repository does not download models, change LM Studio settings, or control the desktop yet.
@@ -70,7 +71,7 @@ python main.py
 
 ## Offline and safety guarantees
 
-- The application only accepts a loopback API URL (`localhost`, `127.0.0.1`, or IPv6 loopback).
+- The application only accepts a loopback API URL (`localhost`, `127.0.0.1`, or `::1`).
 - No telemetry, cloud model fallback, or automatic model download.
 - No shell, file-system, keyboard, mouse, or browser automation is implemented in this phase.
 - Model output is treated as untrusted text, not as executable instructions.
