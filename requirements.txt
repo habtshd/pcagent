@@ -1,0 +1,2 @@
+# Phase 1 uses only the Python standard library.
+# Add third-party dependencies only when a later phase requires them.
