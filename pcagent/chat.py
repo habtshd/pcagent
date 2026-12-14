@@ -30,12 +30,17 @@ def run_chat(client: LMStudioClient, config: Config) -> int:
             continue
 
         messages.append({"role": "user", "content": user_text})
+        print("\nPC Agent > ", end="", flush=True)
+        response_parts: list[str] = []
         try:
-            answer = client.chat(messages)
+            for chunk in client.stream_chat(messages):
+                print(chunk, end="", flush=True)
+                response_parts.append(chunk)
         except LMStudioError as exc:
             print(f"\n[Local model error] {exc}\n")
             messages.pop()
             continue
 
-        print(f"\nPC Agent > {answer}\n")
+        answer = "".join(response_parts)
+        print("\n")
         messages.append({"role": "assistant", "content": answer})
