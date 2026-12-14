@@ -1,2 +1,3 @@
-# Phase 1 uses only the Python standard library.
-# Add third-party dependencies only when a later phase requires them.
+# Local screen observation (screenshots stay in memory)
+mss>=10.0.0
+Pillow>=11.0.0
